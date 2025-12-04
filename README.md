@@ -2,9 +2,13 @@
 Master's Thesis Project
 
 Crater Detection is considered to be a crucial task in planetary bodies as it sets an essential baseline for developing an understanding of those bodies, their geology, history and their evolution over the period of time. Various studies till date have provided many novel approaches into achieving the goal of crater detection. In this work, I demonstrated the feasibility of using Convolutional Neural Networks (CNN) for crater detection with the help of the Digital Elevation Maps (DEM). A DEM is a 3D computer graphics representation of the elevation data to show terrain or overlaying objects, commonly of a planet, moon, or asteroid.
+
 The digital elevation maps used here are from TMC-2 instrument onboard Chandrayaan-2. Terrain Mapping Camera-2 (TMC-2) onboard Chandrayaan-2 Orbiter-craft, is a follow-on of the TMC onboard Chandrayaan-1. It operates in visible panchromatic band (0.4 μm – 0.85 μm) and is used for topographic mapping of lunar surface with high spatial resolution (5m/pixel - horizontal ground sampling distance and 20km - swath). The data will be used to address the evolution of lunar surface through systematic morphometric mapping of various landforms and chronological studies. 
+
 I proposed three approaches in this work for achieving the goal of crater detection. The first approach deals with hand-labelling of the input data and then training the deep learning model based on U-NET on that data. The second approach also involves data creation but instead of hand labelling lunar crater database provided by (Robbins,2019) is used to generate ground truth binary masks and then training the model for it. The third approach includes training model - Improvised U-NET/U-NET++ on LRO + Kaguya DEM data and then after fine-tuning it for TMC-2 DEMs. Out of all the three approaches, third one provides much more promising results compared to the other two. The best model (after fine-tuning) provides an accuracy of about 93.82% and increases the detection rate of craters compared to their original-ground truth data. Though, it should be noted that pixel-wise accuracy might not be the best metric to use here. Following are the results from the third approach: 
+
 Before fine-tuning (on LRO data): 
+(input, ground truth, prediction)
 
 ![alt text](./results/image-6.png)
 ![alt text](./results/image-7.png)
